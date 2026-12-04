@@ -1,29 +1,53 @@
-# Proyectos del examen de Herramientas de Almacenamiento Big Data
+# Laboratorio interactivo de Big Data
 
-Tres aplicaciones web didácticas derivadas de los contenidos del examen. No requieren instalación ni dependencias: abre el `index.html` de cada carpeta en un navegador moderno.
+Este repositorio contiene **tres aplicaciones web ejecutables**. Empieza por el portal principal:
 
-## Proyectos
+- **Portal:** [index.html](./index.html)
+- **RAID Calculator:** [raid-calculator/index.html](./raid-calculator/index.html)
+- **Distributed Storage Simulator:** [distributed-storage/index.html](./distributed-storage/index.html)
+- **Big Data Cost Optimizer:** [big-data-cost-optimizer/index.html](./big-data-cost-optimizer/index.html)
 
-### 1. RAID Calculator — `raid-calculator/`
-Calcula capacidad útil y tolerancia a fallos de RAID 0, RAID 5, RAID 6 y RAID 10, y estima el tiempo de reconstrucción de un disco.
+## Cómo ejecutarlo (importante)
 
-### 2. Distributed Storage Simulator — `distributed-storage/`
-Divide un fichero en bloques, calcula el espacio consumido por réplicas y comprueba la condición de lectura más reciente `W + R > N`. Incluye una simulación sencilla de nodos apagados.
+GitHub muestra los archivos HTML como código dentro del repositorio; **no los ejecuta en la vista de archivos**.
 
-### 3. Big Data Cost Optimizer — `big-data-cost-optimizer/`
-Asigna conjuntos de datos a almacenamiento caliente, templado o frío y compara el coste mensual con la alternativa de guardar todo en caliente.
+### Opción A — En tu ordenador
+1. Pulsa el botón verde **Code** y elige **Download ZIP**.
+2. Descomprime el ZIP.
+3. Abre el archivo `index.html` de la carpeta principal con Chrome, Edge o Firefox.
+4. Entra en cada laboratorio desde los botones del portal.
 
-## Cómo ejecutar
-1. Descarga o clona este repositorio.
-2. Entra en la carpeta del proyecto que quieras probar.
-3. Abre `index.html` en el navegador.
+No necesitas Node, Python, extensiones ni conexión a internet para utilizar las calculadoras.
 
-## Tecnologías
-HTML, CSS y JavaScript vanilla. Los cálculos se realizan localmente en el navegador; no se envían datos a ningún servidor.
+### Opción B — Publicarlo como página web
+El repositorio incluye un flujo de GitHub Actions en `.github/workflows/pages.yml`.
+1. En GitHub entra en **Settings → Pages**.
+2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
+3. Entra en la pestaña **Actions** y espera a que termine el flujo **Publicar web en GitHub Pages**.
+4. Cuando finalice correctamente, la web estará disponible en:
+   https://flocle-byte.github.io/proyectosexamen/
 
-## Relación con el examen
-- RAID, capacidad, tolerancia a fallos y reconstrucción.
-- Bloques, replicación, quórums de lectura/escritura y disponibilidad.
-- Capas de almacenamiento y optimización de costes.
+Al hacer nuevos cambios en la rama principal, GitHub Pages volverá a publicar el sitio automáticamente.
 
-> Herramientas educativas. Las estimaciones simplifican algunos detalles de implementaciones RAID, sistemas distribuidos y tarifas reales de proveedores.
+## Qué hace cada herramienta
+
+### 1. RAID Calculator
+- Capacidad bruta y capacidad útil estimada de RAID 0, 5, 6 y 10.
+- Tolerancia teórica a fallos.
+- Tiempo ideal de reconstrucción a partir de capacidad y velocidad.
+- Comparación de configuraciones.
+
+### 2. Distributed Storage Simulator
+- Número de bloques y tamaño del último bloque.
+- Espacio total consumido por replicación.
+- Condición de quórum `W + R > N`.
+- Simulación de nodos apagados y disponibilidad de escritura.
+
+### 3. Big Data Cost Optimizer
+- Añadir y eliminar conjuntos de datos.
+- Asignar cada conjunto a almacenamiento caliente, templado o frío.
+- Editar tarifas por TB/mes.
+- Comparar el coste del plan con el de almacenar todo en caliente.
+
+## Tecnologías y límites
+HTML, CSS y JavaScript sin dependencias externas. Los cálculos se ejecutan localmente en el navegador. Los resultados son estimaciones didácticas: no sustituyen las especificaciones de un fabricante, el diseño de un sistema distribuido real ni las tarifas contractuales de un proveedor cloud.
